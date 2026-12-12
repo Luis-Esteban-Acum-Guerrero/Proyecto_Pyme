@@ -13,3 +13,6 @@ class Consulta:
         self.fecha_respuesta= fecha_respuesta
         self.tipo_consulta= tipo_consulta
 
+    def realizar_consulta(self):
+        pass
+

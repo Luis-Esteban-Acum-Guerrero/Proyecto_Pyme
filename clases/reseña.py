@@ -13,3 +13,9 @@ class Reseña:
         self.compra_verificada=compra_verificada
         self.votos_utiles=votos_utiles
         self.fecha_resena=resena
+
+    def realizar_resena(self):
+        pass
+
+    def marcar_util(self):
+        pass

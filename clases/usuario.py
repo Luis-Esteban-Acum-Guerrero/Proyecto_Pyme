@@ -13,3 +13,15 @@ class Usuario:
         self.cuenta_verificada=cuenta_verificada
         self.correo=correo
         self.estado_activo=estado_activo
+
+    def inicio_sesion(self):
+        pass
+
+    def cierre_sesion(self):
+        pass
+
+    def solicitud_salida(self):
+        pass
+
+    def cambiar_estado(self):
+        pass
