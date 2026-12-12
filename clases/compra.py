@@ -1,7 +1,8 @@
 class Compra:
-    def __init__(self, productos, monto_neto, cantidad,
+    def __init__(self, id, productos, monto_neto, cantidad,
                   metodo_pago, iva, total, subtotal,
-                  estado, fecha_compra):
+                  estado_compra,fecha_compra):
+        self.id=id
         self.productos=productos
         self.monto_neto=monto_neto
         self.cantidad=cantidad
@@ -9,8 +10,9 @@ class Compra:
         self.iva=iva
         self.total=total
         self.subtotal=subtotal
-        self.estado=estado
+        self.estado_compra=estado_compra
         self.fecha_compra=fecha_compra
+
 
     def procesar_pago(self):
         for n in range(self.cantidad):
