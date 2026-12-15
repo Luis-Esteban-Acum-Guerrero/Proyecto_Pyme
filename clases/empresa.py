@@ -1,4 +1,5 @@
 class Empresa:
+    # Contiene los datos de identificación y contacto de una empresa.
     def __init__(self, id, rut, razon_social, nombre_fantasia, rubro, correo, telefono, direccion, fecha_registro, estado_activa):
         self.id = id
         self.rut = rut
@@ -16,6 +17,7 @@ class Empresa:
         return self
 
     def gestionar_ganancias(self, compras):
+        # Suma solo compras cuyo pago ya fue marcado como completado.
         return sum(
             compra.total
             for compra in compras

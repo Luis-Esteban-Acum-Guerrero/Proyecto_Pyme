@@ -1,4 +1,5 @@
 class Compra:
+    # Agrupa los productos, importes y estado de una compra.
     def __init__(self, id, productos, monto_neto, cantidad,
                   metodo_pago, iva, total, subtotal,
                   estado_compra,fecha_compra):
@@ -15,6 +16,7 @@ class Compra:
 
 
     def procesar_pago(self):
+        # Evita marcar como pagada una compra inválida o duplicar un pago simulado.
         if not isinstance(self.cantidad, int) or isinstance(self.cantidad, bool) or self.cantidad <= 0:
             raise ValueError("La cantidad de productos debe ser un entero mayor que cero.")
         if not isinstance(self.total, (int, float)) or self.total <= 0:

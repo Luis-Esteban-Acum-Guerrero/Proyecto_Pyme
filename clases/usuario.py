@@ -1,4 +1,5 @@
 class Usuario:
+    # Guarda la información básica y el estado de sesión de una cuenta.
     def __init__(self, id, nombre, contrasena,
                   contacto, fecha_creacion, n_consultas,
                   n_resenas, cuenta_verificada, correo,
@@ -17,6 +18,7 @@ class Usuario:
         self.solicitud_salida_pendiente=False
 
     def inicio_sesion(self, correo, contrasena):
+        # Solo permite iniciar sesión a una cuenta activa con credenciales correctas.
         if not self.estado_activo or correo != self.correo or contrasena != self.contrasena:
             return False
         self.sesion_activa=True
@@ -31,6 +33,7 @@ class Usuario:
         return True
 
     def cambiar_estado(self, estado=None):
+        # Si no se entrega un estado explícito, alterna el estado actual.
         if estado is None:
             self.estado_activo=not self.estado_activo
         elif isinstance(estado, bool):

@@ -1,4 +1,5 @@
 class Producto:
+    # Describe un producto y las operaciones básicas sobre su stock.
     def __init__(self, id, nombre, categoria, precio, tipo_producto, reportes, valoraciones, descripcion, stock, estado_activo):
         self.id = id
         self.nombre = nombre
@@ -12,6 +13,7 @@ class Producto:
         self.estado_activo = estado_activo
 
     def añadir_al_carrito(self, carrito, cantidad=1):
+        # El carrito almacena cantidades por identificador y respeta el stock disponible.
         if not isinstance(carrito, dict):
             raise TypeError("El carrito debe ser un diccionario de producto a cantidad.")
         if not isinstance(cantidad, int) or isinstance(cantidad, bool) or cantidad <= 0:
@@ -23,6 +25,7 @@ class Producto:
         return carrito
 
     def procesar_pago(self, cantidad=1):
+        # Descuenta stock y devuelve el importe; no procesa un cobro real.
         if not isinstance(cantidad, int) or isinstance(cantidad, bool) or cantidad <= 0:
             raise ValueError("La cantidad debe ser un entero mayor que cero.")
         if cantidad > self.stock:

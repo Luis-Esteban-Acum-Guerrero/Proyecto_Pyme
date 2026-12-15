@@ -1,4 +1,5 @@
 class Reseña:
+    # Representa la valoración de un producto y la utilidad que recibe de otros usuarios.
     def __init__(self, resena, enunciado, puntuacion,
                   texto, id_producto, id_cliente,
                 estado_moderacion, compra_verificada,
@@ -16,6 +17,7 @@ class Reseña:
         self.respuesta_administrador=None
 
     def realizar_resena(self):
+        # La valoración queda pendiente para revisión antes de publicarse.
         if not isinstance(self.puntuacion, (int, float)) or not 1 <= self.puntuacion <= 5:
             raise ValueError("La puntuación debe estar entre 1 y 5.")
         if not isinstance(self.texto, str) or not self.texto.strip():
