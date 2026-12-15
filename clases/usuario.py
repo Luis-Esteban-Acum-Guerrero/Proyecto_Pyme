@@ -13,15 +13,28 @@ class Usuario:
         self.cuenta_verificada=cuenta_verificada
         self.correo=correo
         self.estado_activo=estado_activo
+        self.sesion_activa=False
+        self.solicitud_salida_pendiente=False
 
-    def inicio_sesion(self):
-        pass
+    def inicio_sesion(self, correo, contrasena):
+        if not self.estado_activo or correo != self.correo or contrasena != self.contrasena:
+            return False
+        self.sesion_activa=True
+        return True
 
     def cierre_sesion(self):
-        pass
+        self.sesion_activa=False
+        return True
 
     def solicitud_salida(self):
-        pass
+        self.solicitud_salida_pendiente=True
+        return True
 
-    def cambiar_estado(self):
-        pass
+    def cambiar_estado(self, estado=None):
+        if estado is None:
+            self.estado_activo=not self.estado_activo
+        elif isinstance(estado, bool):
+            self.estado_activo=estado
+        else:
+            raise TypeError("El estado debe ser un valor booleano.")
+        return self.estado_activo

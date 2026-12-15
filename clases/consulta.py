@@ -9,10 +9,16 @@ class Consulta:
         self.fecha=fecha
         self.mensaje=mensaje
         self.estado=estado
+        self.respuesta=respuesta
         self.tipo_respuesta=respuesta
         self.fecha_respuesta= fecha_respuesta
         self.tipo_consulta= tipo_consulta
 
     def realizar_consulta(self):
-        pass
+        if not isinstance(self.asunto, str) or not self.asunto.strip():
+            raise ValueError("El asunto de la consulta no puede estar vacío.")
+        if not isinstance(self.mensaje, str) or not self.mensaje.strip():
+            raise ValueError("El mensaje de la consulta no puede estar vacío.")
+        self.estado="pendiente"
+        return self
 

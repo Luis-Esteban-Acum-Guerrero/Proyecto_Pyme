@@ -15,8 +15,16 @@ class Compra:
 
 
     def procesar_pago(self):
-        for n in range(self.cantidad):
-            pass
+        if not isinstance(self.cantidad, int) or isinstance(self.cantidad, bool) or self.cantidad <= 0:
+            raise ValueError("La cantidad de productos debe ser un entero mayor que cero.")
+        if not isinstance(self.total, (int, float)) or self.total <= 0:
+            raise ValueError("El total de la compra debe ser mayor que cero.")
+        if not isinstance(self.metodo_pago, str) or not self.metodo_pago.strip():
+            raise ValueError("Debe especificar un método de pago.")
+        if str(self.estado_compra).casefold() == "pagada":
+            return False
+        self.estado_compra="pagada"
         print(f"Monto total: {self.total}")
         print(f"Metodo de pago: {self.metodo_pago}")
+        return True
 

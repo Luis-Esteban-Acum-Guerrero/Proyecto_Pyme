@@ -9,10 +9,15 @@ class Empresa:
         self.telefono = telefono
         self.direccion = direccion 
         self.fecha_registro = fecha_registro
-        self.estado_activa = False
+        self.estado_activa = estado_activa
 
-    def registrar_empresa():
-        pass
+    def registrar_empresa(self):
+        self.estado_activa=True
+        return self
 
-    def gestionar_ganancias():
-        pass
+    def gestionar_ganancias(self, compras):
+        return sum(
+            compra.total
+            for compra in compras
+            if str(compra.estado_compra).casefold() == "pagada"
+        )

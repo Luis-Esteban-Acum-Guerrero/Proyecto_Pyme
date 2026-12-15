@@ -11,11 +11,27 @@ class Producto:
         self.stock = stock
         self.estado_activo = estado_activo
 
-    def añadir_al_carrito():
-        pass
+    def añadir_al_carrito(self, carrito, cantidad=1):
+        if not isinstance(carrito, dict):
+            raise TypeError("El carrito debe ser un diccionario de producto a cantidad.")
+        if not isinstance(cantidad, int) or isinstance(cantidad, bool) or cantidad <= 0:
+            raise ValueError("La cantidad debe ser un entero mayor que cero.")
+        cantidad_actual = carrito.get(self.id, 0)
+        if cantidad_actual + cantidad > self.stock:
+            raise ValueError("La cantidad solicitada supera el stock disponible.")
+        carrito[self.id] = cantidad_actual + cantidad
+        return carrito
 
-    def procesar_pago():
-        pass
+    def procesar_pago(self, cantidad=1):
+        if not isinstance(cantidad, int) or isinstance(cantidad, bool) or cantidad <= 0:
+            raise ValueError("La cantidad debe ser un entero mayor que cero.")
+        if cantidad > self.stock:
+            raise ValueError("La cantidad solicitada supera el stock disponible.")
+        self.stock-=cantidad
+        return self.precio * cantidad
 
-    def actualizar_descripcion ():
-        pass
+    def actualizar_descripcion(self, descripcion):
+        if not isinstance(descripcion, str) or not descripcion.strip():
+            raise ValueError("La descripción no puede estar vacía.")
+        self.descripcion=descripcion.strip()
+        return self.descripcion
