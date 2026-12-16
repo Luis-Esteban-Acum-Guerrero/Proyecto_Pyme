@@ -1,3 +1,6 @@
+from producto import Producto
+from usuario import Usuario
+
 class Reseña:
     # Representa la valoración de un producto y la utilidad que recibe de otros usuarios.
     def __init__(self, resena, enunciado, puntuacion,

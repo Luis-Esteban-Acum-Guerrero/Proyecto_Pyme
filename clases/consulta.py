@@ -1,3 +1,6 @@
+from producto import Producto
+from usuario import Usuario
+
 class Consulta:
     # Representa una pregunta de un usuario y su respuesta asociada.
     def __init__(self, id, asunto, id_producto, id_usuario,

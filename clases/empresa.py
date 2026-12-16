@@ -1,3 +1,5 @@
+from administrador import Administrador
+
 class Empresa:
     # Contiene los datos de identificación y contacto de una empresa.
     def __init__(self, id, rut, razon_social, nombre_fantasia, rubro, correo, telefono, direccion, fecha_registro, estado_activa):

@@ -34,7 +34,7 @@ class Aplicacion:
 
         tk.Label(self.ventana, text="Contraseña:").pack()
 
-        self.entrada_contrasena = tk.Entry(self.ventana, show="*")
+        self.entrada_contrasena = tk.Entry(self.ventana, show="😊")
         self.entrada_contrasena.pack(pady=5)
 
         boton_registrar = tk.Button(

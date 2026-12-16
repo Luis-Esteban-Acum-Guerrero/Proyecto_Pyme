@@ -1,3 +1,7 @@
+from producto import Producto
+from usuario import Usuario
+from empresa import Empresa
+
 class Compra:
     # Agrupa los productos, importes y estado de una compra.
     def __init__(self, id, productos, monto_neto, cantidad,

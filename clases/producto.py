@@ -1,3 +1,5 @@
+from empresa import Empresa
+
 class Producto:
     # Describe un producto y las operaciones básicas sobre su stock.
     def __init__(self, id, nombre, categoria, precio, tipo_producto, reportes, valoraciones, descripcion, stock, estado_activo):

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from .usuario import Usuario
+from usuario import Usuario
 
 class Administrador(Usuario):
     # Un administrador es un usuario con permisos de gestión de empresa y consultas.
