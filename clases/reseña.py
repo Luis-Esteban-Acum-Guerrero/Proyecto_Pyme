@@ -1,20 +1,20 @@
 class Reseña:
     # Representa la valoración de un producto y la utilidad que recibe de otros usuarios.
-    def __init__(self, resena, enunciado, puntuacion,
+    def __init__(self, id, enunciado, puntuacion,
                   texto, id_producto, id_cliente,
                 estado_moderacion, compra_verificada,
                 votos_utiles, fecha_resena):
-        self.resena=resena
+        self.__id=id
         self.enunciado=enunciado
         self.puntuacion=puntuacion
         self.texto=texto
-        self.id_producto=id_producto
-        self.id_cliente=id_cliente
-        self.estado_moderacion=estado_moderacion
-        self.compra_verificada=compra_verificada
-        self.votos_utiles=votos_utiles
-        self.fecha_resena=fecha_resena
-        self.respuesta_administrador=None
+        self.__id_producto=id_producto
+        self.__id_cliente=id_cliente
+        self._estado_moderacion=estado_moderacion
+        self._compra_verificada=compra_verificada
+        self._votos_utiles=votos_utiles
+        self._fecha_resena=fecha_resena
+        self.__respuesta_administrador=None
 
     def realizar_resena(self):
         # La valoración queda pendiente para revisión antes de publicarse.
