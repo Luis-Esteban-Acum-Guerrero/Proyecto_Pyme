@@ -1,9 +1,11 @@
+from datetime import datetime
+
 class Reseña:
     def __init__(self, resena, enunciado, puntuacion,
                   texto, id_producto, id_cliente,
                 estado_moderacion, compra_verificada,
                 votos_utiles, fecha_resena):
-        self.resena=resena
+        self._resena=resena
         self.enunciado=enunciado
         self.puntuacion=puntuacion
         self.texto=texto

@@ -1,12 +1,14 @@
+from datetime import datetime
+
 class Consulta:
     def __init__(self, id, asunto, id_producto, id_usuario,
                  fecha, mensaje, estado, respuesta,
                   fecha_respuesta, tipo_consulta ):
-        self.id=id
+        self.__id=id
         self.asunto=asunto
-        self.id_producto=id_producto
-        self.id_usuario=id_usuario
-        self.fecha=fecha
+        self.__id_producto=id_producto
+        self.__id_usuario=id_usuario
+        self._fecha=fecha
         self.mensaje=mensaje
         self.estado=estado
         self.respuesta=respuesta
