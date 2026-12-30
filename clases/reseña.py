@@ -7,17 +7,17 @@ class Reseña:
                   texto, id_producto, id_cliente,
                 estado_moderacion, compra_verificada,
                 votos_utiles, fecha_resena):
-        self.__id=id
+        self._id=id
         self.enunciado=enunciado
         self.puntuacion=puntuacion
         self.texto=texto
-        self.__id_producto=id_producto
-        self.__id_cliente=id_cliente
-        self._estado_moderacion=estado_moderacion
-        self._compra_verificada=compra_verificada
-        self._votos_utiles=votos_utiles
-        self._fecha_resena=fecha_resena
-        self.__respuesta_administrador=None
+        self._id_producto=id_producto
+        self._id_cliente=id_cliente
+        self.__estado_moderacion=estado_moderacion
+        self.__compra_verificada=compra_verificada
+        self.__votos_utiles=votos_utiles
+        self.__fecha_resena=fecha_resena
+        self._respuesta_administrador=None
 
     def realizar_resena(self):
         # La valoración queda pendiente para revisión antes de publicarse.
@@ -29,6 +29,7 @@ class Reseña:
         return self
 
     def marcar_util(self):
+        # Permite a otros usuarios marcar la reseña como útil, incrementando el contador de votos útiles.
         if not isinstance(self.votos_utiles, int) or self.votos_utiles < 0:
             raise ValueError("El número de votos útiles debe ser un entero no negativo.")
         self.votos_utiles+=1

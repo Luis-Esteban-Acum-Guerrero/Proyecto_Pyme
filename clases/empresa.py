@@ -2,7 +2,7 @@ from administrador import Administrador
 
 class Empresa:
     def __init__(self, id, rut, razon_social, nombre_fantasia, rubro, correo, telefono, direccion, fecha_registro, estado_activa):
-        self.__id = id
+        self._id = id
         self.__rut = rut
         self.razon_social = razon_social
         self.nombre_fantasia = nombre_fantasia

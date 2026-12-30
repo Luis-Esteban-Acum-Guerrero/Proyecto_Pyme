@@ -4,40 +4,42 @@ class Usuario:
                   contacto, fecha_creacion, n_consultas,
                   n_resenas, cuenta_verificada, correo,
                   estado_activo):
-        self.id=id
+        self._id=id
         self.nombre=nombre
-        self.contrasena=contrasena
+        self._contrasena=contrasena
         self.contacto=contacto
-        self.fecha_creacion=fecha_creacion
-        self.n_consultas=n_consultas
-        self.n_resenas=n_resenas
-        self.cuenta_verificada=cuenta_verificada
+        self.__fecha_creacion=fecha_creacion
+        self.__n_consultas=n_consultas
+        self.__n_resenas=n_resenas
+        self.__cuenta_verificada=cuenta_verificada
         self.correo=correo
-        self.estado_activo=estado_activo
+        self.__estado_activo=estado_activo
         self.sesion_activa=False
-        self.solicitud_salida_pendiente=False
+        self.solicitud_eliminar_cuenta_pendiente=False
 
     def inicio_sesion(self, correo, contrasena):
         # Solo permite iniciar sesión a una cuenta activa con credenciales correctas.
-        if not self.estado_activo or correo != self.correo or contrasena != self.contrasena:
+        if not self.__estado_activo or correo != self.correo or contrasena != self._contrasena:
             return False
         self.sesion_activa=True
         return True
 
     def cierre_sesion(self):
+        # Permite al usuario cerrar sesión
         self.sesion_activa=False
         return True
 
-    def solicitud_salida(self):
-        self.solicitud_salida_pendiente=True
+    def solicitud_eliminar_cuenta(self):
+        # Permite al usuario solicitar la eliminacion de su cuenta, marcando la solicitud como pendiente.
+        self.solicitud_eliminar_cuenta_pendiente=True
         return True
 
     def cambiar_estado(self, estado=None):
         # Si no se entrega un estado explícito, alterna el estado actual.
         if estado is None:
-            self.estado_activo=not self.estado_activo
+            self.__estado_activo=not self.__estado_activo
         elif isinstance(estado, bool):
-            self.estado_activo=estado
+            self.__estado_activo=estado
         else:
             raise TypeError("El estado debe ser un valor booleano.")
-        return self.estado_activo
+        return self.__estado_activo
