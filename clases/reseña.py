@@ -3,10 +3,10 @@ from usuario import Usuario
 
 class Reseña:
     # Representa la valoración de un producto y la utilidad que recibe de otros usuarios.
-    def __init__(self, id, enunciado, puntuacion,
-                  texto, id_producto, id_cliente,
-                estado_moderacion, compra_verificada,
-                votos_utiles, fecha_resena):
+    def __init__(self, id: int, enunciado: str, puntuacion: int,
+                  texto: str, id_producto: int, id_cliente: int,
+                  estado_moderacion: str, compra_verificada: bool,
+                  votos_utiles: int, fecha_resena: str):
         self._id=id
         self.enunciado=enunciado
         self.puntuacion=puntuacion
@@ -15,7 +15,7 @@ class Reseña:
         self._id_cliente=id_cliente
         self.__estado_moderacion=estado_moderacion
         self.__compra_verificada=compra_verificada
-        self.__votos_utiles=votos_utiles
+        self.votos_utiles=votos_utiles
         self.__fecha_resena=fecha_resena
         self._respuesta_administrador=None
 
@@ -25,7 +25,7 @@ class Reseña:
             raise ValueError("La puntuación debe estar entre 1 y 5.")
         if not isinstance(self.texto, str) or not self.texto.strip():
             raise ValueError("El texto de la reseña no puede estar vacío.")
-        self.estado_moderacion="pendiente"
+        self.__estado_moderacion="pendiente"
         return self
 
     def marcar_util(self):

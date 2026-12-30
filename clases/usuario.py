@@ -1,11 +1,11 @@
 class Usuario:
     # Guarda la información básica y el estado de sesión de una cuenta.
-    def __init__(self, id, nombre, contrasena,
-                  contacto, fecha_creacion, n_consultas,
-                  n_resenas, cuenta_verificada, correo,
-                  estado_activo):
+    def __init__(self, id: int, nombre_usuario: str, contrasena: str,
+                  contacto: str, fecha_creacion: str, n_consultas: int,
+                  n_resenas: int, cuenta_verificada: bool, correo: str,
+                  estado_activo: bool):
         self._id=id
-        self.nombre=nombre
+        self.nombre_usuario=nombre_usuario
         self._contrasena=contrasena
         self.contacto=contacto
         self.__fecha_creacion=fecha_creacion

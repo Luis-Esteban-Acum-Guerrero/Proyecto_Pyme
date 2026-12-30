@@ -13,12 +13,14 @@ class Administrador(Usuario):
         return usuario.cambiar_estado(estado)
 
     def responder_reseña(self, resena, respuesta):
+        # Permite al administrador responder a una reseña de un producto, registrando la respuesta y asociándola a la reseña.
         if not isinstance(respuesta, str) or not respuesta.strip():
             raise ValueError("La respuesta no puede estar vacía.")
         resena.respuesta_administrador=respuesta.strip()
         return resena
 
     def responder_consulta(self, consulta, respuesta, fecha_respuesta=None):
+        # Permite al administrador responder a una consulta de un usuario, registrando la respuesta y la fecha de respuesta.
         if not isinstance(respuesta, str) or not respuesta.strip():
             raise ValueError("La respuesta no puede estar vacía.")
         consulta.respuesta=respuesta.strip()

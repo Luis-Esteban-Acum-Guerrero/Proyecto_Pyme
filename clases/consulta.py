@@ -3,19 +3,18 @@ from usuario import Usuario
 
 class Consulta:
     # Representa una pregunta de un usuario y su respuesta asociada.
-    def __init__(self, id, asunto, id_producto, id_usuario,
-                 fecha, mensaje, estado, respuesta,
-                  fecha_respuesta, tipo_consulta ):
+    def __init__(self, id: int, asunto: str, id_producto: int, id_usuario: int,
+                 fecha: str, mensaje: str, estado: str, respuesta: str,
+                  fecha_respuesta: str, tipo_consulta: str):
         self._id=id
         self.asunto=asunto
-        self.id_producto=id_producto
-        self.id_usuario=id_usuario
-        self.fecha=fecha
+        self._id_producto=id_producto
+        self._id_usuario=id_usuario
+        self.__fecha=fecha
         self.mensaje=mensaje
-        self.estado=estado
-        self.respuesta=respuesta
-        self.tipo_respuesta=respuesta
-        self.fecha_respuesta=fecha_respuesta
+        self.__estado=estado
+        self.__respuesta=respuesta
+        self.__fecha_respuesta=fecha_respuesta
         self.tipo_consulta=tipo_consulta
 
     def realizar_consulta(self):
@@ -24,6 +23,6 @@ class Consulta:
             raise ValueError("El asunto de la consulta no puede estar vacío.")
         if not isinstance(self.mensaje, str) or not self.mensaje.strip():
             raise ValueError("El mensaje de la consulta no puede estar vacío.")
-        self.estado="pendiente"
+        self.__estado="pendiente"
         return self
 

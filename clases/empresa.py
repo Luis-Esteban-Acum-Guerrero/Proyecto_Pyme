@@ -1,25 +1,27 @@
 from administrador import Administrador
 
 class Empresa:
-    def __init__(self, id, rut, razon_social, nombre_fantasia, rubro, correo, telefono, direccion, fecha_registro, estado_activa):
+    def __init__(self, id: int, rut: str, razon_social: str, nombre_fantasia: str, rubro: str, correo: str, telefono: str, direccion: str, fecha_registro: str, estado_activa: bool):
         self._id = id
-        self.__rut = rut
+        self._rut = rut
         self.razon_social = razon_social
         self.nombre_fantasia = nombre_fantasia
         self.rubro = rubro
-        self._correo = correo
-        self._telefono = telefono
+        self.__correo_contacto = correo
+        self.__telefono = telefono
         self.direccion = direccion 
-        self._fecha_registro = fecha_registro
-        self._estado_activa = False
+        self.__fecha_registro = fecha_registro
+        self.__estado_activa = False
 
     def registrar_empresa(self):
-        self._estado_activa=True
+        # Una empresa recién registrada se crea con estado inactivo hasta que un administrador lo cambie.
+        self.__estado_activa=True
         return self
 
     def gestionar_ganancias(self, compras):
+        # Calcula las ganancias de la empresa sumando el total de todas las compras pagadas
         return sum(
-            compra.total
+            compra.monto_total
             for compra in compras
-            if str(compra.estado_compra).casefold() == "pagada"
+            if str(compra.__estado_compra).casefold() == "pagada"
         )
