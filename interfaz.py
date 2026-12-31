@@ -8,6 +8,7 @@ class Aplicacion:
     # Mantiene los usuarios registrados mientras la aplicación está abierta.
     def __init__(self):
         self.usuarios = []
+        self.entrada_nombre = None
         self.ventana = tk.Tk()
         self.ventana.title("Registro de usuario")
         self.ventana.geometry("350x400")

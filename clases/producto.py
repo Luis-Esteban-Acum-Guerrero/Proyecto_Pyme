@@ -1,8 +1,8 @@
 from empresa import Empresa
 
 class Producto:
-    def __init__(self, id: int, nombre: str, categoria: str, precio: float, tipo_producto: str, reportes: int, valoraciones: int, descripcion: str, stock: int, estado_activo: bool):
-        self._id = id
+    def __init__(self, id_producto: int, nombre: str, categoria: str, precio: float, tipo_producto: str, reportes: int, valoraciones: int, descripcion: str, stock: int, estado_activo: bool):
+        self._id_producto = id_producto
         self.nombre = nombre
         self.__categoria = categoria
         self.precio = precio
@@ -12,18 +12,6 @@ class Producto:
         self.descripcion = descripcion
         self.stock = stock
         self.__estado_activo = estado_activo
-
-    def añadir_al_carrito(self, carrito, cantidad=1):
-        # Permite añadir un producto al carrito de compras, verificando que la cantidad solicitada no supere el stock disponible.
-        if not isinstance(carrito, dict):
-            raise TypeError("El carrito debe ser un diccionario de producto a cantidad.")
-        if not isinstance(cantidad, int) or isinstance(cantidad, bool) or cantidad <= 0:
-            raise ValueError("La cantidad debe ser un entero mayor que cero.")
-        cantidad_actual = carrito.get(self._id, 0)
-        if cantidad_actual + cantidad > self.stock:
-            raise ValueError("La cantidad solicitada supera el stock disponible.")
-        carrito[self._id] = cantidad_actual + cantidad
-        return carrito
 
     def procesar_pago(self, cantidad):
         # Procesa el pago de un producto, verificando que la cantidad solicitada no supere el stock disponible.

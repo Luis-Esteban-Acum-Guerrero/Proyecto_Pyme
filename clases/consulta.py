@@ -10,7 +10,7 @@ class Consulta:
         self.asunto=asunto
         self._id_producto=id_producto
         self._id_usuario=id_usuario
-        self.__fecha=fecha
+        self._fecha=fecha
         self.mensaje=mensaje
         self.__estado=estado
         self.__respuesta=respuesta
@@ -24,5 +24,13 @@ class Consulta:
         if not isinstance(self.mensaje, str) or not self.mensaje.strip():
             raise ValueError("El mensaje de la consulta no puede estar vacío.")
         self.__estado="pendiente"
+        return self
+
+    def registrar_respuesta(self, respuesta: str):
+        # Permite registrar una respuesta a la consulta, cambiando su estado a respondida.
+        if not isinstance(respuesta, str) or not respuesta.strip():
+            raise ValueError("La respuesta no puede estar vacía.")
+        self.__respuesta=respuesta
+        self.__estado="respondida"
         return self
 
